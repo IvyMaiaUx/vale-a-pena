@@ -16,3 +16,7 @@ A proposta combina:
 ## MVP
 
 Colar o link da vaga, importar o currículo em PDF, ver o card explicável e acompanhar as candidaturas em um funil simples.
+
+## Protótipo
+
+`index.html` é uma versão estática de teste: colar o texto da vaga, marcar o perfil rápido e ver Match, Transparência, itens escondidos e alertas no navegador.

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vale a pena? — protótipo</title>
+  <meta name="description" content="Protótipo para decidir se vale gastar tempo se inscrevendo em uma vaga.">
+  <style>
+    :root { --bg:#f6f3ec; --card:#fffdf8; --ink:#211a17; --muted:#6f6259; --line:#e5dccf; --accent:#1e3a9e; --accent2:#ffedad; --good:#16794c; --warn:#a15c00; --bad:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:28px 20px 18px; max-width:1120px; margin:auto; }
+    .eyebrow { display:inline-block; background:var(--accent2); border:1px solid #ead98f; padding:6px 10px; border-radius:999px; font-size:13px; font-weight:700; }
+    h1 { font-size:clamp(38px,7vw,72px); line-height:.95; margin:16px 0 12px; letter-spacing:-.04em; }
+    .lead { font-size:19px; line-height:1.5; color:var(--muted); max-width:760px; }
+    main { max-width:1120px; margin:auto; padding:10px 20px 44px; display:grid; gap:18px; }
+    .grid { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start; }
+    @media (max-width:820px){ .grid{grid-template-columns:1fr;} }
+    section, .card { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 12px 34px rgba(56,35,30,.07); }
+    h2 { margin:0 0 8px; font-size:24px; letter-spacing:-.02em; }
+    p { line-height:1.55; }
+    label { display:block; font-weight:750; margin:16px 0 7px; }
+    textarea, input { width:100%; border:1px solid var(--line); border-radius:14px; padding:13px 14px; font:inherit; background:white; color:var(--ink); }
+    textarea { min-height:170px; resize:vertical; }
+    .checks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:8px; }
+    .check { display:flex; gap:8px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; font-weight:650; }
+    .check input { width:auto; }
+    button { border:0; border-radius:999px; padding:13px 18px; font:inherit; font-weight:800; cursor:pointer; background:var(--accent); color:white; margin-top:18px; }
+    button.secondary { background:white; color:var(--accent); border:1px solid var(--accent); margin-left:8px; }
+    .scores { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+    .score { border-radius:18px; padding:16px; background:#f3efe4; }
+    .score b { display:block; font-size:42px; line-height:1; }
+    .score span { color:var(--muted); font-weight:700; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; font-size:13px; font-weight:800; background:#e8f5ee; color:var(--good); }
+    .pill.warn { background:#fff3d6; color:var(--warn); }
+    .pill.bad { background:#ffe8e5; color:var(--bad); }
+    ul { padding-left:20px; line-height:1.55; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    @media (max-width:900px){ .cards{grid-template-columns:1fr;} }
+    .mini { font-size:14px; color:var(--muted); }
+    .metric { font-size:34px; font-weight:900; letter-spacing:-.03em; }
+    footer { max-width:1120px; margin:auto; padding:0 20px 34px; color:var(--muted); font-size:14px; }
+    a { color:var(--accent); font-weight:750; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Protótipo de teste</span>
+    <h1>Vale a pena se inscrever?</h1>
+    <p class="lead">Cole o texto de uma vaga e veja duas notas separadas: <strong>Match</strong> com seu perfil e <strong>Transparência</strong> do anúncio. Não é chance de contratação. É ajuda para decidir onde gastar seu tempo.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section aria-labelledby="analisar">
+        <h2 id="analisar">Analisar uma vaga</h2>
+        <p class="mini">Nesta versão de teste, a análise roda no seu navegador a partir do texto colado. Nada é enviado para servidor.</p>
+        <label for="jobText">Texto da vaga</label>
+        <textarea id="jobText" placeholder="Cole aqui a descrição completa da vaga: empresa, local, salário, horário, requisitos, benefícios e etapas..."></textarea>
+
+        <label>Seu perfil rápido</label>
+        <div class="checks" id="profileChecks">
+          <label class="check"><input type="checkbox" value="ensino medio" checked> Ensino médio</label>
+          <label class="check"><input type="checkbox" value="excel" checked> Excel</label>
+          <label class="check"><input type="checkbox" value="word" checked> Word</label>
+          <label class="check"><input type="checkbox" value="rotinas administrativas" checked> Rotinas administrativas</label>
+          <label class="check"><input type="checkbox" value="estoque" checked> Estoque/inventário</label>
+          <label class="check"><input type="checkbox" value="atendimento" checked> Atendimento</label>
+          <label class="check"><input type="checkbox" value="logistica" checked> Logística</label>
+          <label class="check"><input type="checkbox" value="cnh"> CNH</label>
+        </div>
+
+        <button id="analyzeBtn" type="button">Analisar vaga</button>
+        <button id="exampleBtn" class="secondary" type="button">Usar exemplo</button>
+      </section>
+
+      <section aria-labelledby="resultado">
+        <h2 id="resultado">Resultado</h2>
+        <div id="result">
+          <p>Cole uma vaga e toque em analisar. O card vai mostrar o que você tem, o que falta e o que o anúncio esconde.</p>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="exemplos">
+      <h2 id="exemplos">Exemplos testados</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="pill">Vale tentar</span>
+          <h3>Assistente Administrativo</h3>
+          <p class="mini">Parque Bondinho Pão de Açúcar · InfoJobs</p>
+          <p><strong>Match 87</strong> · <strong>Transparência 55</strong></p>
+          <p>Perfil forte, mas salário e horário exato escondidos. Alerta: vaga não encontrada na Gupy oficial do Grupo Iter.</p>
+        </article>
+        <article class="card">
+          <span class="pill warn">Confira o escondido</span>
+          <h3>Auxiliar de Logística</h3>
+          <p class="mini">Empresa identificada · vaga recente</p>
+          <p><strong>Match 82</strong> · <strong>Transparência 73</strong></p>
+          <p>Boa aderência e etapas claras, mas salário não informado no anúncio.</p>
+        </article>
+        <article class="card">
+          <span class="pill bad">Provavelmente pular</span>
+          <h3>Auxiliar de Estoque</h3>
+          <p class="mini">Empresa identificada · vaga antiga</p>
+          <p><strong>Match 88</strong> · <strong>Transparência 49</strong></p>
+          <p>Match alto não salva vaga antiga e mal explicada.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="funil">
+      <h2 id="funil">Meu funil</h2>
+      <p class="mini">Exemplo de indicadores para acompanhar esforço e retorno sem premiar inscrição em massa.</p>
+      <div class="cards">
+        <div class="card"><div class="metric">175</div><p>candidaturas no total</p></div>
+        <div class="card"><div class="metric">48</div><p>em andamento</p></div>
+        <div class="card"><div class="metric">121</div><p>finalizadas</p></div>
+      </div>
+      <ul>
+        <li>Sem retorno há 7, 14 e 30 dias</li>
+        <li>Match e Transparência médios das vagas inscritas</li>
+        <li>Percentual com empresa identificada e salário informado</li>
+        <li>Alertas de teste vencendo, entrevista próxima e vaga republicada</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Protótipo conceitual. Documentos do projeto: <a href="docs/formula-match-transparencia.md">fórmula</a> · <a href="docs/mvp.md">MVP</a>
+  </footer>
+
+  <script>
+    const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const has = (text, terms) => terms.some((term) => text.includes(normalize(term)));
+
+    function analyze() {
+      const raw = document.getElementById('jobText').value.trim();
+      const text = normalize(raw);
+      const result = document.getElementById('result');
+      if (!raw) {
+        result.innerHTML = '<p>Cole o texto da vaga primeiro.</p>';
+        return;
+      }
+
+      const profile = [...document.querySelectorAll('#profileChecks input:checked')].map((input) => input.value);
+      const requirements = [
+        ['ensino medio', ['ensino medio', 'ensino médio']],
+        ['excel', ['excel']],
+        ['word', ['word']],
+        ['rotinas administrativas', ['rotinas administrativas', 'administrativo', 'documentos', 'planilhas']],
+        ['estoque', ['estoque', 'inventario', 'inventário', 'conferencia', 'conferência']],
+        ['atendimento', ['atendimento', 'cliente']],
+        ['logistica', ['logistica', 'logística', 'expedicao', 'expedição']],
+        ['cnh', ['cnh', 'habilitacao', 'habilitação']]
+      ];
+      const asked = requirements.filter(([, terms]) => has(text, terms));
+      const matched = asked.filter(([key]) => profile.includes(key));
+      const missing = asked.filter(([key]) => !profile.includes(key));
+      const match = asked.length ? Math.round((matched.length / asked.length) * 100) : 50;
+
+      let transparency = 0;
+      const hidden = [];
+      const alerts = [];
+
+      if (has(text, ['empresa confidencial', 'confidencial'])) hidden.push('empresa final confidencial');
+      else transparency += 20;
+
+      if (/r\$\s?\d/.test(text)) transparency += 15;
+      else if (has(text, ['compativel com o mercado', 'compatível com o mercado'])) { transparency += 3; hidden.push('salário exato'); }
+      else hidden.push('salário');
+
+      if (/\d{1,2}h|\d{1,2}:\d{2}|segunda a sexta|escala/.test(text)) transparency += 15;
+      else if (has(text, ['periodo integral', 'período integral', 'horario comercial', 'horário comercial'])) { transparency += 8; hidden.push('horário exato e escala'); }
+      else hidden.push('horário e escala');
+
+      if (has(text, ['rio de janeiro', 'nilopolis', 'nilópolis', 'sao joao de meriti', 'são joão de meriti', 'duque de caxias', 'nova iguacu', 'nova iguaçu'])) transparency += 6;
+      else hidden.push('local');
+
+      if (has(text, ['clt', 'efetivo', 'temporario', 'temporário', 'pj'])) transparency += 5;
+      else hidden.push('tipo de contrato');
+      if (has(text, ['vale-transporte', 'vale transporte', 'vale-refeicao', 'vale refeição', 'vale-alimentacao', 'vale alimentação', 'assistencia medica', 'assistência médica'])) transparency += 5;
+      else hidden.push('benefícios');
+
+      if (has(text, ['publicada', 'publicado', 'hoje', 'ontem'])) transparency += 10;
+      else hidden.push('data de publicação');
+
+      if (raw.length > 450) transparency += 10;
+      else if (raw.length > 220) transparency += 6;
+      else hidden.push('requisitos e atividades detalhados');
+
+      if (has(text, ['etapas', 'entrevista', 'teste', 'avaliacao', 'avaliação'])) transparency += 5;
+      else hidden.push('etapas e testes');
+
+      if (has(text, ['hotmail.com', 'gmail.com', 'yahoo.com'])) alerts.push('Candidatura por e-mail genérico: confirme o canal oficial da empresa.');
+      if (has(text, ['experiencia previa', 'experiência prévia']) && has(text, ['sem experiencia', 'sem experiência'])) alerts.push('Informação contraditória sobre experiência.');
+      if (missing.some(([key]) => key === 'cnh')) alerts.push('Requisito eliminatório possível: CNH.');
+
+      const recommendation = match >= 75 && transparency >= 70
+        ? ['Vale se inscrever', '']
+        : match >= 75 && transparency >= 50
+          ? ['Vale, mas confira o escondido', 'warn']
+          : match >= 75
+            ? ['Cuidado: vaga mal explicada', 'bad']
+            : match >= 55
+              ? ['Tentar só se gostar muito da vaga', 'warn']
+              : ['Provavelmente pular', 'bad'];
+
+      result.innerHTML = `
+        <span class="pill ${recommendation[1]}">${recommendation[0]}</span>
+        <div class="scores">
+          <div class="score"><b>${match}</b><span>Match</span></div>
+          <div class="score"><b>${transparency}</b><span>Transparência</span></div>
+        </div>
+        <p><strong>Você tem:</strong> ${matched.length ? matched.map(([key]) => key).join(', ') : 'nenhum requisito detectado no texto'}.</p>
+        <p><strong>Falta ou confirmar:</strong> ${missing.length ? missing.map(([key]) => key).join(', ') : 'nada detectado'}.</p>
+        <p><strong>A vaga esconde:</strong> ${hidden.length ? hidden.join(', ') : 'pouca coisa no texto colado'}.</p>
+        ${alerts.length ? `<p><strong>Alertas:</strong></p><ul>${alerts.map((alert) => `<li>${alert}</li>`).join('')}</ul>` : ''}
+        <p class="mini">Estimativa de protótipo a partir do texto colado. Confira sempre o anúncio original e o canal oficial.</p>
+      `;
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', analyze);
+    document.getElementById('exampleBtn').addEventListener('click', () => {
+      document.getElementById('jobText').value = `Assistente Administrativo - Parque Bondinho Pão de Açúcar. Rio de Janeiro - RJ. 2 vagas. Efetivo CLT, período integral. Responsabilidades: apoiar rotinas administrativas, controlar documentos, planilhas e relatórios, atendimento interno, lançar dados em sistemas, acompanhar notas fiscais, pedidos e suprimentos. Requisitos: ensino médio completo, experiência prévia com rotinas administrativas, domínio do Pacote Office, especialmente Excel e Word, boa comunicação, organização e disponibilidade para fins de semana e feriados. Remuneração compatível com o mercado. Vale-transporte e vale-refeição/alimentação. Enviar currículo atualizado para bondinhopaodeacucar@hotmail.com.`;
+      analyze();
+    });
+  </script>
+</body>
+</html>
